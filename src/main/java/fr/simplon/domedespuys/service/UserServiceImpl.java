@@ -10,6 +10,7 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -19,6 +20,7 @@ import java.time.LocalDateTime;
 public class UserServiceImpl implements IUserService, UserDetailsService {
 
     private UserRepository userRepository;
+    private PasswordEncoder passwordEncoder;
 
     @Override
     public User create(UserPostDTO dto) {
@@ -26,11 +28,12 @@ public class UserServiceImpl implements IUserService, UserDetailsService {
         user.setEmail(dto.email);
         user.setFirstname(dto.firstname);
         user.setLastname(dto.lastname);
-        user.setPassword(dto.password);
+        user.setPassword(passwordEncoder.encode(dto.password));
         user.setCreatedAt(LocalDateTime.now());
         userRepository.saveAndFlush(user);
         return user;
     }
+
     @Override
     public User getById(String id) {
         return userRepository.findById(Long.parseLong(id)).orElse(null);

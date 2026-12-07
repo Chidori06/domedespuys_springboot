@@ -7,6 +7,7 @@ import fr.simplon.domedespuys.utils.Slugger;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -25,6 +26,7 @@ public class DataLoaderConfig implements CommandLineRunner {
     private ImageRepository imageRepository;
     private PurchaseRepository purchaseRepository;
     private PurchaseProductRepository purchaseProductRepository;
+    private PasswordEncoder passwordEncoder;
 
 
     @Override
@@ -50,7 +52,7 @@ public class DataLoaderConfig implements CommandLineRunner {
                 user.setLastname(faker.name().lastName());
                 String email = user.getLastname() + "." + user.getFirstname() + "@" + faker.internet().domainName() + ".fr";
                 user.setEmail(email);
-                user.setPassword(faker.internet().password(12, 20));
+                user.setPassword(passwordEncoder.encode(faker.internet().password(12, 20)));
                 if (hasProbability(2, 3)) {
                     user.setPhone(faker.phoneNumber().phoneNumber());
                 }

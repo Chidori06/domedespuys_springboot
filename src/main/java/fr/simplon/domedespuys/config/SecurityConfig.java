@@ -3,6 +3,7 @@ package fr.simplon.domedespuys.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -22,12 +23,17 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securedFilterChain(HttpSecurity http) throws Exception {
-
-            http.authorizeHttpRequests(auth -> auth
+    public SecurityFilterChain getFilterChain(HttpSecurity http) throws Exception {
+        http
+        .sessionManagement(session ->
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+          .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/login").permitAll()
-                        .requestMatchers("/api/register").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
+                        .requestMatchers(HttpMethod.POST,("/api/user")).permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/brand", "api/brand/{id}",
+                                "api/purchase", "api/purchase/{id}",
+                                "api/product", "api/product/{id}",
+                                "api/address","api/address/{id}").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/**").hasAuthority("ROLE_ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/**").hasAuthority("ROLE_ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/**").hasAuthority("ROLE_ADMIN")

@@ -1,6 +1,4 @@
 package fr.simplon.domedespuys.dto;
 
-public class JwtTokenResponse {
-
-
+public record JwtTokenResponse (String token) {
 }

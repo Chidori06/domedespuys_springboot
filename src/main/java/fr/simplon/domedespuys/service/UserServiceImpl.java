@@ -6,7 +6,7 @@ import fr.simplon.domedespuys.entity.User;
 import fr.simplon.domedespuys.repository.UserRepository;
 import fr.simplon.domedespuys.service.interfaces.IUserService;
 import lombok.AllArgsConstructor;
-import org.jspecify.annotations.Nullable;
+import lombok.NonNull;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 
 @Service
 @AllArgsConstructor
-public class UserServiceImpl implements IUserService, UserDetailsService {
+public class UserServiceImpl implements IUserService {
 
     private UserRepository userRepository;
     private PasswordEncoder passwordEncoder;
@@ -26,8 +26,8 @@ public class UserServiceImpl implements IUserService, UserDetailsService {
     public User create(UserPostDTO dto) {
         User user = new User();
         user.setEmail(dto.email);
-        user.setFirstname(dto.firstname);
-        user.setLastname(dto.lastname);
+        user.setFirstName(dto.firstname);
+        user.setLastName(dto.lastname);
         user.setPassword(passwordEncoder.encode(dto.password));
         user.setCreatedAt(LocalDateTime.now());
         userRepository.saveAndFlush(user);
@@ -54,8 +54,8 @@ public class UserServiceImpl implements IUserService, UserDetailsService {
 
         if (user != null) {
             user.setEmail("anonyme_" + user.getId() + "@deleted.fr");
-            user.setFirstname("Anonyme");
-            user.setLastname("Anonyme");
+            user.setFirstName("Anonyme");
+            user.setLastName("Anonyme");
             user.setPassword(" ");
             user.setPhone(null);
 
@@ -66,14 +66,21 @@ public class UserServiceImpl implements IUserService, UserDetailsService {
     }
 
     private void dtoToObject(UserPutDTO dto, User user){
-        user.setLastname(dto.lastname);
-        user.setFirstname(dto.firstname);
+        user.setLastName(dto.lastname);
+        user.setFirstName(dto.firstname);
         user.setPhone(dto.phone);
         userRepository.saveAndFlush(user);
     }
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return null;
+    public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
+        return userRepository.findByEmail(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Java pas bien !"));
+
+//        return new org.springframework.security.core.userdetails.User(
+//                user.getEmail(),
+//                user.getPassword(),
+//                user.getAuthorities()
+//        );
     }
 }

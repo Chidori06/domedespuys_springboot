@@ -1,7 +1,9 @@
 package fr.simplon.domedespuys.entity;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonView;
@@ -10,8 +12,8 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.NonNull;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 @AllArgsConstructor
@@ -34,11 +36,14 @@ public class User implements UserDetails {
 
     @Column(nullable= false, length = 80)
     @JsonView(UserView.Firstname.class)
-    private String firstname;
+    private String firstName;
 
     @Column(nullable= false, length = 80)
     @JsonView(UserView.Lastname.class)
-    private String lastname;
+    private String lastName;
+
+    @Column(nullable= false)
+    private String roles;
 
     @Column(length = 20)
     @JsonView(UserView.Phone.class)
@@ -58,7 +63,12 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        List<GrantedAuthority> authorities = new ArrayList<>();
+        List<String> roles = Collections.singletonList(getRoles());
+        roles.forEach(r -> {
+            authorities.add(new SimpleGrantedAuthority(r));
+        });
+        return authorities;
     }
 
     @Override

@@ -7,7 +7,7 @@ import fr.simplon.domedespuys.utils.Slugger;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -26,7 +26,7 @@ public class DataLoaderConfig implements CommandLineRunner {
     private ImageRepository imageRepository;
     private PurchaseRepository purchaseRepository;
     private PurchaseProductRepository purchaseProductRepository;
-    private PasswordEncoder passwordEncoder;
+    private BCryptPasswordEncoder passwordEncoder;
 
 
     @Override
@@ -48,11 +48,19 @@ public class DataLoaderConfig implements CommandLineRunner {
 
             for (int i = 0; i < 200; i++) {
                 User user = new User();
-                user.setFirstname(faker.name().firstName());
-                user.setLastname(faker.name().lastName());
-                String email = user.getLastname() + "." + user.getFirstname() + "@" + faker.internet().domainName() + ".fr";
+                user.setFirstName(faker.name().firstName());
+                user.setLastName(faker.name().lastName());
+                String email = user.getLastName() + "." + user.getFirstName() + "@" + faker.internet().domainName() + ".fr";
                 user.setEmail(email);
-                user.setPassword(passwordEncoder.encode(faker.internet().password(12, 20)));
+                user.setPassword(passwordEncoder.encode("123"));
+                String role = "[\"ROLE_USER\"]";
+                if (i == 1) {
+                    role = "[\"ROLE_USER\", \"ROLE_ADMIN\"]";
+                    user.setFirstName("Admin");
+                    user.setLastName("Admin");
+                    user.setEmail("admin@domedespuys.fr");
+                }
+                user.setRoles(role);
                 if (hasProbability(2, 3)) {
                     user.setPhone(faker.phoneNumber().phoneNumber());
                 }
@@ -108,8 +116,8 @@ public class DataLoaderConfig implements CommandLineRunner {
                 optionalUser.ifPresent(address::setUser);
 
                 if (hasProbability(2, 4)) {
-                    address.setFirstname(address.getUser().getFirstname());
-                    address.setLastname(address.getUser().getLastname());
+                    address.setFirstname(address.getUser().getFirstName());
+                    address.setLastname(address.getUser().getLastName());
                     address.setPhone(address.getUser().getPhone());
                 } else {
                     address.setFirstname(faker.name().firstName());

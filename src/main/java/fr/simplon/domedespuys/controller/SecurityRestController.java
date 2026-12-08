@@ -18,9 +18,11 @@ import org.springframework.web.bind.annotation.RestController;
 @AllArgsConstructor
 public class SecurityRestController {
 
+    private JwtAuthenticationService jwtAuthenticationService;
+
     @PostMapping("/login")
     public JwtTokenResponse login(@Valid @RequestBody LoginDTO dto) {
-        return JwtAuthenticationService.authenticate(dto);
+        return jwtAuthenticationService.authenticate(dto);
     }
 
 }

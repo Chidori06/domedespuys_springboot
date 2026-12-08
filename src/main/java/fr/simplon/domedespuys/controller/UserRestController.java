@@ -24,7 +24,7 @@ public class UserRestController {
         return userService.getById(id);
     }
 
-    @PostMapping("/{id}")
+    @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @JsonView(UserView.UserDetailView.class)
     public User createUser(@Valid @RequestBody UserPostDTO dto){

@@ -74,13 +74,15 @@ public class UserServiceImpl implements IUserService {
 
     @Override
     public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
-        return userRepository.findByEmail(username)
-                .orElseThrow(() -> new UsernameNotFoundException("Java pas bien !"));
+        User user;
+        try{
+            Long id = Long.valueOf(username);
+            user = userRepository.findById(id).orElseThrow(()-> new UsernameNotFoundException(username));
+        }catch (Exception e){
+            user = userRepository.findByEmail(username).orElseThrow(()-> new UsernameNotFoundException(username));
+        }
 
-//        return new org.springframework.security.core.userdetails.User(
-//                user.getEmail(),
-//                user.getPassword(),
-//                user.getAuthorities()
-//        );
+        return user;
+
     }
 }

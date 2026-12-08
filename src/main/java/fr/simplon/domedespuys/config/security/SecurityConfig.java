@@ -2,7 +2,10 @@ package fr.simplon.domedespuys.config.security;
 
 import fr.simplon.domedespuys.config.jwt.JwtTokenFilter;
 import fr.simplon.domedespuys.config.jwt.JwtTokenUtils;
+import fr.simplon.domedespuys.service.interfaces.IUserService;
+import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -11,6 +14,7 @@ import org.springframework.security.authentication.dao.DaoAuthenticationProvider
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -22,9 +26,12 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
 
+@Configuration
+@EnableWebSecurity
+@AllArgsConstructor
 public class SecurityConfig {
 
-    private UserDetailsService userDetailsService;
+    private IUserService userDetailsService;
     private BCryptPasswordEncoder passwordEncoder;
     private JwtTokenUtils jwtTokenUtils;
 
@@ -63,10 +70,11 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/login").permitAll()
                         .requestMatchers(HttpMethod.POST,("/api/user")).permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/brand", "api/brand/{id}",
-                                "api/purchase", "api/purchase/{id}",
-                                "api/product", "api/product/{id}",
-                                "api/address","api/address/{id}").authenticated()
+                        .requestMatchers("/swagger-ui/**","/v3/api-docs/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/brand", "/api/brand/{id}",
+                                "/api/purchase", "/api/purchase/{id}",
+                                "/api/product", "/api/product/{id}",
+                                "/api/address","/api/address/{id}").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/**").hasAuthority("ROLE_ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/**").hasAuthority("ROLE_ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/**").hasAuthority("ROLE_ADMIN"))

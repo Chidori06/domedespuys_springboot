@@ -26,8 +26,8 @@ public class JwtTokenUtils {
     }
     public String generateAccessToken(User user) {
         return Jwts.builder()
-                .subject(user.getUsername())
-                .issuer("Dome des Puys")
+                .subject(user.getId().toString())
+                .issuer("Dôme des Puys")
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(key)

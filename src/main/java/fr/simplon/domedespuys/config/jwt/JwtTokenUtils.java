@@ -43,6 +43,7 @@ public class JwtTokenUtils {
     public String getUsername(String token) {
         return parse(token).getSubject();
     }
+
     public boolean validate(String token) {
         try {
             parse(token);

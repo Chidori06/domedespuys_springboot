@@ -19,8 +19,6 @@ import org.hibernate.annotations.CreationTimestamp;
 @Entity
 public class Product implements SluggerInterface {
 
-    private Slugger slugger;
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @JsonView(ProductView.Id.class)
@@ -58,6 +56,6 @@ public class Product implements SluggerInterface {
 
     @Override
     public String getFields() {
-        return brand.getLabel() + " " + label;
+        return label;
     }
 }

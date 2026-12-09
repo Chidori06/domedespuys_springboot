@@ -14,13 +14,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping
 @AllArgsConstructor
 public class SecurityRestController {
 
     private JwtAuthenticationService jwtAuthenticationService;
 
-    @PostMapping("/login")
+    @PostMapping("/api/login")
     public JwtTokenResponse login(@Valid @RequestBody LoginDTO dto) {
         return jwtAuthenticationService.authenticate(dto);
     }

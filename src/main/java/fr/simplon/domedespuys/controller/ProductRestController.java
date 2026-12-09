@@ -25,7 +25,6 @@ public class ProductRestController {
         return productService.getCollection();
     }
 
-
     @GetMapping("/product/{id}")
     @JsonView(ProductView.ProductDetailView.class)
     public Product getProductById(@PathVariable String id) {

@@ -18,7 +18,7 @@ public class ProductDTO {
     public int price;
 
     @NotBlank(message = "La marque doit être renseignée")
-    public String idBrand;
+    public String brandId;
 
 
     public List<ImageDTO> images;

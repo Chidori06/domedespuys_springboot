@@ -64,10 +64,17 @@ public class User implements UserDetails {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         List<GrantedAuthority> authorities = new ArrayList<>();
-        List<String> roles = Collections.singletonList(getRoles());
-        roles.forEach(r -> {
-            authorities.add(new SimpleGrantedAuthority(r));
-        });
+        String cleanedRoles = getRoles()
+                .replace("[", "")
+                .replace("]", "")
+                .replace("\"", "");
+
+        for (String role : cleanedRoles.split(",")) {
+            String trimmedRole = role.trim();
+            if (!trimmedRole.isEmpty()) {
+                authorities.add(new SimpleGrantedAuthority(trimmedRole));
+            }
+        }
         return authorities;
     }
 
@@ -78,6 +85,6 @@ public class User implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return UserDetails.super.isEnabled();
+        return true;
     }
 }

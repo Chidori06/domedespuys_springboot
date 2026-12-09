@@ -17,8 +17,6 @@ import java.util.List;
 @Entity
 public class Brand implements SluggerInterface{
 
-    private Slugger slugger;
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @JsonView(BrandView.Id.class)

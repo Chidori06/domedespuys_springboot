@@ -58,6 +58,6 @@ public class Product implements SluggerInterface {
 
     @Override
     public String getFields() {
-        return label;
+        return brand.getLabel() + " " + label;
     }
 }

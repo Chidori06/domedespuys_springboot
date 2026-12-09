@@ -15,24 +15,22 @@ public class SluggerEventListener implements PreInsertEventListener,PreUpdateEve
 
     private Slugger slugger;
 
-//    public void giveSlug (SluggerInterface si){
-//        si.setSlug(this.slugger.slugify(si.getFields()));
-//    }
 
     @Override
     public boolean onPreInsert(PreInsertEvent event) {
-        Object entity = event.getEntity();
-        if(entity instanceof SluggerInterface si){
-            si.setSlug(this.slugger.slugify(si.getFields()));
-        }
-        return false;
+
+        return handleSlug(event.getEntity());
     }
 
     @Override
     public boolean onPreUpdate(PreUpdateEvent event) {
-        Object entity = event.getEntity();
-        if(entity instanceof SluggerInterface si){
-            si.setSlug(this.slugger.slugify(si.getFields()));
+
+        return handleSlug(event.getEntity());
+    }
+
+    private boolean handleSlug(Object object){
+        if(object instanceof SluggerInterface entity){
+            entity.setSlug(slugger.slugify(entity.getFields()));
         }
         return false;
     }

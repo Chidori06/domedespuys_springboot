@@ -15,31 +15,31 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/api/purchase")
+@RequestMapping("/api")
 public class PurchaseRestController {
 
     public final IPurchaseService purchaseService;
 
-    @GetMapping
+    @GetMapping("/user/purchase")
     @JsonView(PurchaseView.PurchaseListView.class)
     public List<Purchase> getPurchases(){
         return purchaseService.getCollection();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/user/purchase/{id}")
     @JsonView(PurchaseView.PurchaseDetailView.class)
     public Purchase getPurchaseById(@PathVariable String id){
         return purchaseService.getById(id);
     }
 
-    @PostMapping
+    @PostMapping("/admin/purchase")
     @ResponseStatus(HttpStatus.CREATED)
     @JsonView(PurchaseView.PurchaseDetailView.class)
     public Purchase createPurchase(@Valid @RequestBody PurchasePostDTO dto){
         return purchaseService.create(dto);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/admin/purchase/{id}")
     @JsonView(PurchaseView.PurchaseDetailView.class)
     public Purchase updatePurchase(@PathVariable String id,@Valid @RequestBody PurchasePutDTO dto){
         return purchaseService.update(id, dto);

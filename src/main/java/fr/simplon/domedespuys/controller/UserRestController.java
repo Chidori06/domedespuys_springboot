@@ -13,31 +13,31 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/api/user")
+@RequestMapping("/api")
 public class UserRestController {
 
     private final IUserService userService;
 
-    @GetMapping("/{id}")
+    @GetMapping("/admin/user/{id}")
     @JsonView(UserView.UserDetailView.class)
     public User getUserById(@PathVariable String id) {
         return userService.getById(id);
     }
 
-    @PostMapping
+    @PostMapping("/user")
     @ResponseStatus(HttpStatus.CREATED)
     @JsonView(UserView.UserDetailView.class)
     public User createUser(@Valid @RequestBody UserPostDTO dto){
         return userService.create(dto);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/user/{id}")
     @JsonView(UserView.UserDetailView.class)
     public User updateUser(@PathVariable String id,@Valid @RequestBody UserPutDTO dto){
         return userService.update(id,dto);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/admin/{id}")
     @JsonView(UserView.UserDetailView.class)
     public boolean deleteUser(@PathVariable String id){
         return userService.delete(id);

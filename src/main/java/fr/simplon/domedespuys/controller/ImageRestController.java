@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/api/image")
+@RequestMapping("/api")
 public class ImageRestController {
 
 //    private final IImageService imageService;

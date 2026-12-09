@@ -69,15 +69,12 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/login").permitAll()
-                        .requestMatchers(HttpMethod.POST,("/api/user")).permitAll()
+                        .requestMatchers(HttpMethod.POST,"/api/user").permitAll()
                         .requestMatchers("/swagger-ui/**","/v3/api-docs/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/brand", "/api/brand/{id}",
-                                "/api/purchase", "/api/purchase/{id}",
-                                "/api/product", "/api/product/{id}",
-                                "/api/address","/api/address/{id}").authenticated()
-                        .requestMatchers(HttpMethod.POST, "/api/**").hasAuthority("ROLE_ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/**").hasAuthority("ROLE_ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/**").hasAuthority("ROLE_ADMIN"))
+                        .requestMatchers(HttpMethod.GET,("/api/brand"),("/api/brand/{id}"),
+                                ("/api/product"),("/api/product/{id}")).permitAll()
+                        .requestMatchers("/api/user/**").hasAuthority("ROLE_USER")
+                        .requestMatchers("/api/admin/**").hasAuthority("ROLE_ADMIN"))
                 .exceptionHandling(e -> e.authenticationEntryPoint(
                         new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .addFilterBefore(new JwtTokenFilter(jwtTokenUtils, userDetailsService),

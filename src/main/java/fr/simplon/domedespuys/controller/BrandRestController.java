@@ -14,37 +14,37 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/api/brand")
+@RequestMapping("/api")
 public class BrandRestController {
 
   private final IBrandService brandService;
 
-    @GetMapping
+    @GetMapping("/brand")
     @JsonView(BrandView.BrandListView.class)
     public List<Brand> getBrands() {
         return brandService.getCollection();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/brand/{id}")
     @JsonView(BrandView.BrandDetailView.class)
     public Brand getBrandById(@PathVariable String id) {
         return brandService.getById(id);
     }
 
-    @PostMapping
+    @PostMapping("/admin/brand")
     @ResponseStatus(HttpStatus.CREATED)
     @JsonView(BrandView.BrandDetailView.class)
     public Brand createBrand(@Valid @RequestBody BrandDTO dto) {
         return brandService.create(dto);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/admin/brand/{id}")
     @JsonView(BrandView.BrandDetailView.class)
     public Brand updateBrand(@PathVariable String id, @Valid @RequestBody BrandDTO dto) {
       return brandService.update(id,dto);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/admin/brand/{id}")
     @JsonView(BrandView.BrandDetailView.class)
     public boolean deleteBrand(@PathVariable String id) {
     return brandService.delete(id);

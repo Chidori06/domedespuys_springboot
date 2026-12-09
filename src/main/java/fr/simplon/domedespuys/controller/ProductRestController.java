@@ -14,32 +14,32 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/api/product")
+@RequestMapping("/api")
 public class ProductRestController {
 
     private final IProductService productService;
 
-    @GetMapping
+    @GetMapping("/product")
     @JsonView(ProductView.ProductListView.class)
     public List<Product> getProducts() {
         return productService.getCollection();
     }
 
 
-    @GetMapping("/{id}")
+    @GetMapping("/product/{id}")
     @JsonView(ProductView.ProductDetailView.class)
     public Product getProductById(@PathVariable String id) {
         return productService.getById(id);
     }
 
-    @PostMapping
+    @PostMapping("/admin/product")
     @ResponseStatus(HttpStatus.CREATED)
     @JsonView(ProductView.ProductDetailView.class)
     public Product createProduct(@Valid @RequestBody ProductDTO dto){
         return productService.create(dto);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/admin/product/{id}")
     @JsonView(ProductView.ProductDetailView.class)
     public Product updateProduct(@PathVariable String id,@Valid @RequestBody ProductDTO dto){
         return productService.update(id, dto);

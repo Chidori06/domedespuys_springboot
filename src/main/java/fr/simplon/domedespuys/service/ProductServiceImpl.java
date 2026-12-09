@@ -18,7 +18,6 @@ import java.util.List;
 @AllArgsConstructor
 public class ProductServiceImpl implements IProductService {
     private ProductRepository productRepository;
-    private Slugger slugger;
     private IBrandService brandService;
     private IImageService imageService;
 
@@ -58,7 +57,6 @@ public class ProductServiceImpl implements IProductService {
         product.setLabel(dto.label);
         product.setPrice(dto.price);
         product.setBrand(brandService.getById(dto.idBrand));
-        product.setSlug(slugger.slugify(dto.label));
     }
 
 }

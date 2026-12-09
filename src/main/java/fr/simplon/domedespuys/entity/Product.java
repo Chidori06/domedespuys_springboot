@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonView;
+import fr.simplon.domedespuys.utils.Slugger;
 import fr.simplon.domedespuys.view.ProductView;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -16,7 +17,9 @@ import org.hibernate.annotations.CreationTimestamp;
 @NoArgsConstructor
 @Data
 @Entity
-public class Product {
+public class Product implements SluggerInterface {
+
+    private Slugger slugger;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -53,4 +56,8 @@ public class Product {
     @JsonView(ProductView.Brand.class)
     private Brand brand;
 
+    @Override
+    public String getFields() {
+        return label;
+    }
 }

@@ -54,6 +54,22 @@ public class Product implements SluggerInterface {
     @JsonView(ProductView.Brand.class)
     private Brand brand;
 
+    public void addImage(Image image) {
+        if (!images.contains(image)) {
+            images.add(image);
+        }
+    }
+
+    @JsonView(ProductView.MainImage.class)
+    public Image getMainImage() {
+        for (Image image : images) {
+            if (image.getIsDefault()) {
+                return image;
+            }
+        }
+        return null;
+    }
+
     @Override
     public String getFields() {
         return brand.getLabel() + " " + label;

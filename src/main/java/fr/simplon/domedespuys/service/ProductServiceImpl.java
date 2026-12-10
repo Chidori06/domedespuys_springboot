@@ -36,11 +36,17 @@ public class ProductServiceImpl implements IProductService {
     @Override
     public Product create(ProductDTO dto) {
         Product product = new Product();
-        dtoToObject(dto, product);
+        product.setLabel(dto.label);
+        product.setDescription(dto.description);
+        product.setPrice(dto.price);
+        product.setBrand(brandService.getById(dto.brandId));
         productRepository.saveAndFlush(product);
-        for(ImageDTO imageDTO : dto.images){
-            imageService.create(imageDTO, product);
+
+        for(ImageDTO imageDTO : dto.images) {
+            Image image = imageService.create(imageDTO,  product);
+            product.addImage(image);
         }
+
         imageService.flush();
         return product;
     }

@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -33,5 +34,16 @@ public class Image {
     @ManyToOne(optional = false)
     @JoinColumn(nullable = false)
     private Product product;
+
+    @JsonView(ImageView.Url.class)
+    public String getUrl() {
+        if (path == null || path.startsWith("http")) {
+            return path;
+        }
+        return ServletUriComponentsBuilder.fromCurrentContextPath()
+                .path("/uploads/{filename}")
+                .buildAndExpand(path)
+                .toUriString();
+    }
 
 }

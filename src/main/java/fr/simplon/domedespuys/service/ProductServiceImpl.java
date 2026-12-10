@@ -2,17 +2,23 @@ package fr.simplon.domedespuys.service;
 
 import fr.simplon.domedespuys.dto.ImageDTO;
 import fr.simplon.domedespuys.dto.ProductDTO;
+import fr.simplon.domedespuys.entity.Image;
 import fr.simplon.domedespuys.entity.Product;
 import fr.simplon.domedespuys.repository.ProductRepository;
 import fr.simplon.domedespuys.service.interfaces.IBrandService;
 import fr.simplon.domedespuys.service.interfaces.IImageService;
 import fr.simplon.domedespuys.service.interfaces.IProductService;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
+import java.awt.*;
 import java.util.List;
 
 @Service
@@ -36,6 +42,18 @@ public class ProductServiceImpl implements IProductService {
             imageService.create(imageDTO, product);
         }
         imageService.flush();
+        return product;
+    }
+
+    @Override
+    @Transactional
+    public Product addImage(String id, MultipartFile file, boolean isDefault) {
+        Product product = getById(id);
+        if (product == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Produit introuvable");
+        }
+        Image image = imageService.upload(file, isDefault, product);
+        product.addImage(image);
         return product;
     }
 

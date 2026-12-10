@@ -23,5 +23,9 @@ public class ProductView {
             BrandView.Label,
             BrandView.Slug,
             Images,
-            ImageView.ImageListView {}
+            ImageView.Id,
+            ImageView.Path,
+            ImageView.Url,
+            ImageView.Extension,
+            ImageView.IsDefault {}
 }

@@ -14,6 +14,8 @@ import fr.simplon.domedespuys.service.interfaces.IPurchaseProductService;
 import fr.simplon.domedespuys.service.interfaces.IPurchaseService;
 import fr.simplon.domedespuys.service.interfaces.IUserService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -82,5 +84,10 @@ public class PurchaseServiceImpl implements IPurchaseService {
     @Override
     public boolean delete(String id) {
         return false;
+    }
+
+    @Override
+    public Page<Purchase> getPages(Pageable pageable) {
+        return purchaseRepository.findAll(pageable);
     }
 }

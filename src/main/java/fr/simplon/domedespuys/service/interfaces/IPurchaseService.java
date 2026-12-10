@@ -7,6 +7,7 @@ import fr.simplon.domedespuys.service.interfaces.dao.*;
 
 public interface IPurchaseService extends
         ICollection<Purchase>,
+        IPageable<Purchase>,
         IGetItem<Purchase>,
         ICreate<Purchase, PurchasePostDTO>,
         IUpdate<Purchase, PurchasePutDTO>,

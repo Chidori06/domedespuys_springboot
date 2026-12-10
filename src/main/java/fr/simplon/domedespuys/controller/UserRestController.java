@@ -9,6 +9,7 @@ import fr.simplon.domedespuys.view.UserView;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -32,6 +33,7 @@ public class UserRestController {
     }
 
     @PutMapping("/user/{id}")
+    @PreAuthorize("@userVoter.canEdit(#id, authentication)")
     @JsonView(UserView.UserDetailView.class)
     public User updateUser(@PathVariable String id,@Valid @RequestBody UserPutDTO dto){
         return userService.update(id,dto);

@@ -7,6 +7,7 @@ import fr.simplon.domedespuys.service.interfaces.dao.*;
 public interface IBrandService extends
         ICreate<Brand, BrandDTO>,
         ICollection<Brand>,
+        IPageable<Brand>,
         IGetItem<Brand>,
         IUpdate<Brand, BrandDTO>,
         IDelete

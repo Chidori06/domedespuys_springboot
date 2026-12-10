@@ -2,13 +2,12 @@ package fr.simplon.domedespuys.service.interfaces;
 
 import fr.simplon.domedespuys.dto.ProductDTO;
 import fr.simplon.domedespuys.entity.Product;
-import fr.simplon.domedespuys.service.interfaces.dao.ICollection;
-import fr.simplon.domedespuys.service.interfaces.dao.ICreate;
-import fr.simplon.domedespuys.service.interfaces.dao.IGetItem;
-import fr.simplon.domedespuys.service.interfaces.dao.IUpdate;
+import fr.simplon.domedespuys.service.interfaces.dao.*;
+import org.springframework.data.domain.Page;
 
 public interface IProductService extends
-        ICollection<Product>,
+       ICollection<Product>,
+        IPageable<Product>,
         IGetItem<Product>,
         ICreate<Product, ProductDTO>,
         IUpdate<Product, ProductDTO>

@@ -8,6 +8,9 @@ import fr.simplon.domedespuys.service.interfaces.IBrandService;
 import fr.simplon.domedespuys.service.interfaces.IImageService;
 import fr.simplon.domedespuys.service.interfaces.IProductService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -57,4 +60,8 @@ public class ProductServiceImpl implements IProductService {
         product.setBrand(brandService.getById(dto.brandId));
     }
 
+    @Override
+    public Page<Product> getPages(Pageable pageable) {
+        return productRepository.findAll(pageable);
+    }
 }

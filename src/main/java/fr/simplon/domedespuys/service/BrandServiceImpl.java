@@ -6,6 +6,8 @@ import fr.simplon.domedespuys.repository.BrandRepository;
 import fr.simplon.domedespuys.service.interfaces.IBrandService;
 import fr.simplon.domedespuys.utils.Slugger;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -58,4 +60,9 @@ public class BrandServiceImpl implements IBrandService {
             brand.setLogo(dto.logo);
             brandRepository.saveAndFlush(brand);
         }
+
+    @Override
+    public Page<Brand> getPages(Pageable pageable) {
+        return brandRepository.findAll(pageable);
+    }
 }
